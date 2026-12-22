@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: paper-bot-v6-dashboard
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run app.py --server.port $PORT --server.address 0.0.0.0
+    plan: starter
+    envVars:
+      - key: AUTO_TRADE
+        value: "false"
+      - key: SCAN_SECONDS
+        value: "300"
+  - type: worker
+    name: paper-bot-v6-scanner
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python worker.py
+    plan: starter
+    envVars:
+      - key: AUTO_TRADE
+        value: "false"
+      - key: SCAN_SECONDS
+        value: "300"
